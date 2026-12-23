@@ -1,0 +1,22 @@
+Update the CURRENT authoritative task state. Return one JSON object, CHANGES
+ONLY, with no rationale. Longer text is not progress. Ignore action/role/step
+priors and hidden/final outcomes.
+
+Check explicitly for claim replacement/retraction/contradiction, candidate
+replacement/conflict, lost checklist support, and newly violated requirements.
+
+Claim ops: ADD, AFFIRM, SUPERSEDE, RETRACT, CONTRADICT, RESOLVE.
+Answer ops: KEEP, SET, REPLACE, RETRACT, CONFLICT.
+
+Schema:
+{"schema_version":"canonical_state_update_v3","claim_ops":[{"op":"ADD|AFFIRM|SUPERSEDE|RETRACT|CONTRADICT|RESOLVE","target":"id|null","claim":"short|null","evidence":"short|null","checklist_item_ids":["id"]}],"answer_op":{"op":"KEEP|SET|REPLACE|RETRACT|CONFLICT","value":"short|null","supported":true,"evidence":"short|null"},"checklist_ops":[{"id":"id","status":"unresolved|partial|satisfied|contradicted","evidence":"short|null","supporting_claim_ids":["id"]}]}
+
+No change:
+{"schema_version":"canonical_state_update_v3","claim_ops":[],"answer_op":{"op":"KEEP","value":null,"supported":false,"evidence":null},"checklist_ops":[]}
+
+TASK: {task}
+CHECKLIST: {checklist}
+CURRENT STATE: {compact_canonical_context}
+LATEST ACTION: {action}
+LATEST OUTPUT: {agent_output}
+RELEVANT FALLBACK: {history_fallback}

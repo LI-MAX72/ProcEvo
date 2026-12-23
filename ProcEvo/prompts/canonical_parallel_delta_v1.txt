@@ -1,0 +1,55 @@
+Extract only the semantic changes made by CURRENT OUTPUT relative to the task and PREVIOUS OUTPUT.
+Do not build or repeat a full state. Do not reward style, effort, tool use, or unsupported claims.
+Use checklist ids exactly as supplied. Use at most 2 claim events and 3 checklist events.
+Every evidence string must be at most 12 words. Never echo the schema or rules.
+
+TASK:
+{task}
+
+CHECKLIST:
+{checklist}
+
+PREVIOUS ACTION/OUTPUT:
+{previous_action}
+{previous_output}
+
+CURRENT ACTION/OUTPUT:
+{action}
+{agent_output}
+
+Return exactly one JSON object:
+{
+  "schema_version":"canonical_parallel_delta_v1",
+  "claim_events":[
+    {
+      "kind":"assert|supersede|retract|contradict|resolve",
+      "claim":"new claim or conflict description, else null",
+      "target_text":"claim/conflict being changed, else null",
+      "checklist_item_ids":["known_id"],
+      "evidence":"brief evidence or null"
+    }
+  ],
+  "answer_event":{
+    "kind":"keep|set|replace|retract|conflict",
+    "value":"candidate answer or null",
+    "supported":false,
+    "evidence":"brief evidence or null"
+  },
+  "checklist_events":[
+    {
+      "id":"known_id",
+      "status":"unresolved|partial|satisfied|contradicted",
+      "evidence":"brief evidence or null"
+    }
+  ],
+  "ambiguous":false
+}
+
+Rules:
+- Report only changes supported by CURRENT OUTPUT; an unchanged output normally uses empty events and answer kind keep.
+- "assert" adds a supported claim. Use "supersede"/"retract" only when CURRENT OUTPUT clearly replaces/rejects an earlier statement and copy that earlier statement into target_text.
+- A failed/no-result search, missing file, plan, reflection, critique without a corrected result, empty output, or forced termination makes NO progress and does NOT retract earlier state: use empty events and answer kind keep.
+- "partial" requires a new, verifiable task-solving fact or calculation. Merely attempting work, finding nothing, identifying missing information, or discussing a possible approach stays unresolved and must be omitted.
+- Before supporting a numeric answer, independently check the arithmetic shown in CURRENT OUTPUT. If it is wrong or cannot be checked, do not mark the answer/checklist satisfied.
+- Mark checklist satisfied only with sufficient direct evidence.
+- Set ambiguous true only when resolving a reference requires missing history.

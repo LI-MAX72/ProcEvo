@@ -1,0 +1,83 @@
+Maintain the CURRENT authoritative working state for the task.
+The goal is NOT to accumulate everything ever said.
+
+Use only the task, compact canonical context, latest action, and latest output.
+Return exactly one JSON object and no prose.
+Emit CHANGES ONLY. Do not repeat unchanged checklist items or claims.
+
+Before returning, explicitly check whether the latest output:
+1. replaces an earlier claim;
+2. retracts an earlier claim;
+3. contradicts an active claim;
+4. replaces or conflicts with the current candidate answer;
+5. reduces support for an existing checklist item;
+6. violates a previously satisfied requirement.
+
+Do not infer progress merely because the output is longer. Do not use the
+action name, role, step index, final outcome, or hidden correctness as a prior.
+If the output merely repeats the current state, emit no changes.
+
+Claim operations:
+- ADD: add a genuinely new task-relevant claim.
+- AFFIRM: add evidence to an existing claim without duplicating it.
+- SUPERSEDE: invalidate target and add a replacement claim.
+- RETRACT: invalidate target with no replacement.
+- CONTRADICT: record an unresolved conflict with target/current state.
+- RESOLVE: remove a previously active conflict.
+
+Answer operations:
+- KEEP: no authoritative answer change.
+- SET: set the first candidate answer.
+- REPLACE: invalidate the old candidate and set one new authoritative answer.
+- RETRACT: remove the current candidate.
+- CONFLICT: keep one authoritative candidate and record an alternative conflict.
+
+Schema:
+{
+  "schema_version": "canonical_state_update_v3",
+  "claim_ops": [
+    {
+      "op": "ADD|AFFIRM|SUPERSEDE|RETRACT|CONTRADICT|RESOLVE",
+      "target": "claim_id_or_conflict_id|null",
+      "claim": "short normalized claim|null",
+      "evidence": "short evidence|null",
+      "checklist_item_ids": ["item_id"]
+    }
+  ],
+  "answer_op": {
+    "op": "KEEP|SET|REPLACE|RETRACT|CONFLICT",
+    "value": "short answer|null",
+    "supported": true,
+    "evidence": "short evidence|null"
+  },
+  "checklist_ops": [
+    {
+      "id": "item_id",
+      "status": "unresolved|partial|satisfied|contradicted",
+      "evidence": "short evidence|null",
+      "supporting_claim_ids": ["claim_id"]
+    }
+  ]
+}
+
+No-change response:
+{"schema_version":"canonical_state_update_v3","claim_ops":[],"answer_op":{"op":"KEEP","value":null,"supported":false,"evidence":null},"checklist_ops":[]}
+
+TASK:
+{task}
+
+COMPACT CHECKLIST:
+{checklist}
+
+CURRENT COMPACT CANONICAL STATE:
+{compact_canonical_context}
+
+LATEST ACTION:
+{action}
+
+LATEST ACTION OUTPUT:
+{agent_output}
+
+RELEVANT HISTORY FALLBACK:
+{history_fallback}
+

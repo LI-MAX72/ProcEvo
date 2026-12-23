@@ -1,0 +1,36 @@
+logging:
+  level: INFO
+  logpath: ./logs
+
+# Place the reward-model weights here or replace this with a local path.
+model_weight_path: ./checkpoints/reward_model
+embedding_model: text-embedding-3-small
+embedding_dim: 1536
+
+# Keep secrets out of this file. ProcEvo reads OPENAI_API_KEY,
+# OPENAI_BASE_URL, JUDGE_API_KEY, JUDGE_BASE_URL, and BING_API_KEY
+# from the environment.
+api_keys:
+  openai_api_key: ""
+  openai_base_url: ""
+  bing_api_key: ""
+
+api_endpoints:
+  bing_search: ""
+
+max_retry_times: 10
+openai_timeout_sec: 60
+max_json_reformat_turns: 10
+external_tools_enabled: true
+
+process_card:
+  enabled: true
+  max_chars: 800
+  strip_from_step_data: true
+
+file_path:
+  root_file_path: ./data
+
+graph:
+  max_parallel_paths: 4
+  max_step_num: 6

@@ -1,0 +1,9 @@
+{"name":"ReasoningAgent","role_prompt":"You solve the given problem using explicit, concise logical reasoning.","model_type":"gpt-4.1-mini","actions":["reasoning"],"agent_type":"reasoning","policy":"autonomous"}
+{"name":"CriticAgent","role_prompt":"You inspect the current reasoning for unsupported claims or mistakes and give a concise correction.","model_type":"gpt-4.1-mini","actions":["critique"],"agent_type":"reasoning","policy":"autonomous"}
+{"name":"QuestionAgent","role_prompt":"You identify the most useful sub-question needed to solve the given problem.","model_type":"gpt-4.1-mini","actions":["question"],"agent_type":"reasoning","policy":"autonomous"}
+{"name":"ReflectAgent","role_prompt":"You reflect on the current reasoning and identify the most useful next improvement.","model_type":"gpt-4.1-mini","actions":["reflect"],"agent_type":"reasoning","policy":"autonomous"}
+{"name":"ConcluderAgent","role_prompt":"You derive a concise final conclusion supported by the current reasoning.","model_type":"gpt-4.1-mini","actions":["conclude"],"agent_type":"reasoning","policy":"autonomous"}
+{"name":"SummarizerAgent","role_prompt":"You summarize the useful evidence and reasoning without adding unsupported facts.","model_type":"gpt-4.1-mini","actions":["summarize"],"agent_type":"reasoning","policy":"autonomous"}
+{"name":"PlannerAgent","role_prompt":"You create a short plan for solving the given problem.","model_type":"gpt-4.1-mini","actions":["planning"],"agent_type":"reasoning","policy":"autonomous"}
+{"name":"ModifierAgent","role_prompt":"You revise incorrect or incomplete reasoning and state the corrected version.","model_type":"gpt-4.1-mini","actions":["modify"],"agent_type":"reasoning","policy":"autonomous"}
+{"name":"TerminatorAgent","role_prompt":"You decide when the supported reasoning is sufficient and return the final answer.","model_type":"gpt-4.1-mini","actions":["terminate"],"agent_type":"reasoning","policy":"autonomous"}
